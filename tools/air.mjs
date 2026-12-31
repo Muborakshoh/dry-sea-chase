@@ -1,0 +1,4 @@
+import {createRequire} from 'module';const {chromium}=createRequire('/')('playwright');
+const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage();
+await p.addInitScript(()=>{window.MANUAL=1});await p.goto('file://'+process.cwd()+'/dist/index.html',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.chase);
+console.log(await p.evaluate(()=>{const c=chase;c.setStep(1);c.f[1]=1;c.goto(60);let o=[],pa=0,ps=0,off=0,mr=0,mp=0;for(let i=0;i<6200;i++){c.update(1/60);const h=c.hero;if(h.air==0&&pa>.2)o.push([ps|0,+pa.toFixed(2)]);if(h.air>0)ps=h.s;pa=h.air;mr=Math.max(mr,Math.abs(h.r));mp=Math.max(mp,Math.abs(h.p));if(!isFinite(h.y)){o.push('NaN');break}}return JSON.stringify({jumps:o,mr,mp,s:c.hero.s,gap:c.lead.s-c.hero.s,camx:c.camera.position.x})}));await b.close();
